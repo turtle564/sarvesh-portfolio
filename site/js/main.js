@@ -244,8 +244,15 @@
   });
 
   /* ───────── dust in the low sun (Proton): the page's only particles ───────── */
+  // the dust library (64 KB) is only fetched when someone scrolls near the end
   const canvas = $('#dust');
-  if (!reduced && window.Proton && canvas) {
+  const loadProton = () => new Promise((ok, fail) => {
+    if (window.Proton) return ok();
+    const sc = document.createElement('script'); sc.src = 'vendor/proton.min.js'; sc.onload = ok; sc.onerror = fail; document.head.append(sc);
+  });
+  if (!reduced && canvas) ScrollTrigger.create({ trigger: '#contact', start: 'top 250%', once: true,
+    onEnter: () => loadProton().then(startDust).catch(() => {}) });
+  function startDust() {
     const ctx = canvas.getContext('2d');
     const size = () => { const r = canvas.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); canvas.width = r.width * d; canvas.height = r.height * d; ctx.setTransform(1, 0, 0, 1, 0, 0); };
     size(); addEventListener('resize', size);
@@ -269,6 +276,7 @@
     // only while the finale is on screen and the tab is visible
     ScrollTrigger.create({ trigger: '#contact', start: 'top 60%', end: 'bottom top', onToggle: self => run(self.isActive && !document.hidden) });
     document.addEventListener('visibilitychange', () => { if (document.hidden) run(false); else run(ScrollTrigger.isInViewport('#contact', 0.4)); });
+    run(ScrollTrigger.isInViewport('#contact', 0.1));
   }
 
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
