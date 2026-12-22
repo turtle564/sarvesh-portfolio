@@ -204,6 +204,25 @@
   }
   soundBtn.addEventListener('click', e => { e.stopPropagation(); toggleSound(); });
 
+  /* ───────── project walkthrough: plays while on screen, steps jump to their moment ───────── */
+  const pv = $('#projVid'), pBtn = $('#projPlay'), pSteps = $$('#projSteps button');
+  let pPaused = reduced; // reduced motion, or the visitor pressed pause: wait for a click
+  const pPlay = () => pv.play().catch(() => {});
+  const pToggle = () => { pPaused = !pv.paused; pPaused ? pv.pause() : pPlay(); };
+  pBtn.addEventListener('click', pToggle);
+  pv.addEventListener('click', pToggle);
+  ['play', 'pause'].forEach(ev => pv.addEventListener(ev, () => { pBtn.textContent = pv.paused ? 'Play' : 'Pause'; }));
+  pv.addEventListener('timeupdate', () => {
+    const now = pSteps.filter(b => pv.currentTime >= +b.dataset.t - 0.1).pop();
+    pSteps.forEach(b => b === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
+  });
+  pSteps.forEach(b => b.addEventListener('click', () => {
+    const go = () => { pv.currentTime = +b.dataset.t; };
+    pPaused = false; pv.readyState ? go() : pv.addEventListener('loadedmetadata', go, { once: true });
+    pPlay();
+  }));
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) pv.pause(); else if (!pPaused) pPlay(); }, { threshold: 0.4 }).observe(pv);
+
   /* ───────── reading progress ───────── */
   gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
