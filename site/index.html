@@ -57,11 +57,11 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=8">
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/ScrollToPlugin.min.js" defer></script>
-<script src="js/main.js?v=7" defer></script>
+<script src="js/main.js?v=8" defer></script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -193,17 +193,18 @@
     <h2 class="serif split sec-title">Work from my Master's</h2>
     <div class="proj">
       <div class="proj-vid stag" style="--d:.2s">
-        <video id="projVid" muted loop playsinline preload="none" poster="img/ghaf-poster.jpg" width="1440" height="900" aria-label="30-second walkthrough of the Ghaf Bank website: picking a sample business, checking it, asking the chat assistant, and switching to Arabic"><source src="media/ghaf.mp4" type="video/mp4"></video>
+        <video id="projVid" muted loop playsinline preload="none" poster="img/ghaf-poster.jpg?v=2" width="1440" height="900" aria-label="Short intro and walkthrough of the Ghaf Bank website: picking a sample business, checking it, asking the chat assistant, and switching to Arabic"><source src="media/ghaf.mp4?v=2" type="video/mp4"></video>
         <button type="button" class="label proj-play" id="projPlay">Play</button>
       </div>
       <div class="stag" style="--d:.35s">
         <h3 class="serif">Ghaf Bank pre-check</h3>
-        <p>A website that tells a business early whether a bank can open its account, in English or Arabic. I built the site and its back end for the Hult AI Lab, with input from my team and professors. The bank is fictional.</p>
+        <p>A website that tells a business early whether a bank can open its account, in English or Arabic. It was a team project for the Hult AI Lab: we worked out what it should do together, with our professors' input, and I built the website and its back end. The bank is fictional.</p>
         <ol class="proj-steps" id="projSteps">
-          <li><button type="button" data-t="3.2">Pick a business</button></li>
-          <li><button type="button" data-t="9.2">Check it against the bank's rules</button></li>
-          <li><button type="button" data-t="14.8">Ask the assistant</button></li>
-          <li><button type="button" data-t="22.8">Switch to Arabic</button></li>
+          <li><button type="button" data-t="0">Quick intro</button></li>
+          <li><button type="button" data-t="15.2">Pick a business</button></li>
+          <li><button type="button" data-t="21.3">Check it against the bank's rules</button></li>
+          <li><button type="button" data-t="26.9">Ask the assistant</button></li>
+          <li><button type="button" data-t="34.8">Switch to Arabic</button></li>
         </ol>
         <a class="label proj-link" href="https://agentworkingthing.github.io/ghaf-eligibility-check/" target="_blank" rel="noopener">Try it yourself</a>
       </div>
