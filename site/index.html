@@ -57,11 +57,11 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="css/site.css?v=5">
+<link rel="stylesheet" href="css/site.css?v=6">
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/ScrollToPlugin.min.js" defer></script>
-<script src="js/main.js?v=5" defer></script>
+<script src="js/main.js?v=6" defer></script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -87,7 +87,7 @@
         <svg width="20" height="8" viewBox="0 0 20 8" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 1h20M0 7h20"/></svg><span>Menu</span>
       </button>
       <div class="menu label" id="menu">
-        <a href="#doing">What I'm doing</a><a href="#facts">Race record</a><a href="#photos">Photos</a><a href="#learned">What racing taught me</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a>
+        <a href="#doing">What I'm doing</a><a href="#facts">Race record</a><a href="#photos">Photos</a><a href="#learned">What racing taught me</a><a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a>
       </div>
     </div>
     <a class="brand" href="#top"><b>Sarvesh Sajan</b><small>Racing driver</small></a>
@@ -183,6 +183,34 @@
       <div class="stag" style="--d:.4s"><h3 class="serif">Decisions under pressure</h3><p>Tyre management, gaps and overtake windows are decided in seconds, with no room for hesitation. Making fast, accurate calls under stress is an edge in any role.</p></div>
       <div class="stag" style="--d:.5s"><h3 class="serif">Teamwork</h3><p>No driver wins alone. Engineering, mechanics, strategy and data all count. I give clear technical feedback and build trust with the people around me.</p></div>
       <div class="stag" style="--d:.6s"><h3 class="serif">Dedication</h3><p>Racing at a competitive level while completing a degree takes structured commitment and time management, in the kart and in the classroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block reveal" id="projects">
+  <div class="col">
+    <p class="label rust">Projects</p>
+    <h2 class="serif split sec-title">Work from my Master's</h2>
+    <div class="proj">
+      <div class="proj-vid stag" style="--d:.2s">
+        <video id="projVid" muted loop playsinline preload="none" poster="img/ghaf-poster.jpg" width="1440" height="900" aria-label="30-second walkthrough of the Ghaf Bank website: picking a sample business, checking it, asking the chat assistant, and switching to Arabic"><source src="media/ghaf.mp4" type="video/mp4"></video>
+        <button type="button" class="label proj-play" id="projPlay">Play</button>
+      </div>
+      <div class="stag" style="--d:.35s">
+        <h3 class="serif">Ghaf Bank pre-check</h3>
+        <p>A website that tells a business early whether a bank can open its account, in English or Arabic. I built the site and its back end for the Hult AI Lab, with input from my team and professors. The bank is fictional.</p>
+        <ol class="proj-steps" id="projSteps">
+          <li><button type="button" data-t="3.2">Pick a business</button></li>
+          <li><button type="button" data-t="9.2">Check it against the bank's rules</button></li>
+          <li><button type="button" data-t="14.8">Ask the assistant</button></li>
+          <li><button type="button" data-t="22.8">Switch to Arabic</button></li>
+        </ol>
+        <a class="label proj-link" href="https://agentworkingthing.github.io/ghaf-eligibility-check/" target="_blank" rel="noopener">Try it yourself</a>
+      </div>
+    </div>
+    <div class="proj-more">
+      <div class="stag" style="--d:.45s"><strong>FreshX growth plan</strong><span>Two-year plan to win back share for a UAE gum brand. Marketing strategy, team of five.</span><span class="label rust">Nov 2026</span></div>
+      <div class="stag" style="--d:.55s"><strong>McDonald's AI strategy</strong><span>Board proposal for three AI investments, with the numbers behind them. Team of five.</span><span class="label rust">Oct 2026</span></div>
     </div>
   </div>
 </section>
