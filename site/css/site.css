@@ -300,3 +300,33 @@ td{text-align:right;color:var(--rust)}
 .proj-more strong{font-weight:600}
 .proj-more span:not(.label){color:var(--body)}
 @media (max-width:760px){.proj,.proj-more>div{grid-template-columns:1fr}}
+
+/* ───────── one colour, one button ───────── */
+:root{--orange:#F2692A;--deep:#2B1517}
+.hot{background:var(--orange);color:var(--deep);text-align:left;padding:14vh clamp(20px,4vw,48px)}
+.hot .col{max-width:1180px;width:100%}
+.hot .big{font-size:clamp(34px,7vw,112px);line-height:1.02}
+.hot-row{display:flex;flex-wrap:wrap;gap:28px 56px;align-items:center;margin-top:clamp(36px,5vw,64px)}
+.hot-row p{font-size:18px;line-height:1.55;max-width:40ch}
+.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--orange);color:var(--deep);font:600 16px/1 var(--sans);text-decoration:none;white-space:nowrap}
+.cta:hover{background:var(--deep);color:var(--paper)}
+.hot .cta{background:var(--deep);color:var(--paper)}
+.hot .cta:hover{background:var(--paper);color:var(--deep)}
+nav.top .cta{min-height:44px;padding:0 18px;font-size:14px}
+nav.top .cta i{font-style:normal}
+.facts h2{margin-top:0}.facts table{margin-top:0}
+.sec-title{margin-top:0}
+.story{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,5vw,80px);align-items:center}
+.story.flip{grid-template-columns:1fr 1.35fr;margin-top:clamp(40px,6vw,88px)}
+.story img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.story.flip img{aspect-ratio:4/3;object-position:50% 72%}
+.block .story h3{font-size:clamp(28px,3.2vw,46px);line-height:1.02}
+.block .story .todo{margin-top:16px;padding:14px 16px;border:1.5px dashed var(--rust);color:var(--rust)}
+@media (max-width:760px){
+  .hot .big{font-size:9.4vw}
+  nav.top .cta span{display:inline}nav.top .cta i,nav.top .cta svg{display:none}
+  .story,.story.flip{grid-template-columns:1fr}.story.flip img{order:-1}
+}
+.gallery .pd{grid-column:1/4;grid-row:4/8}.gallery .pf{grid-column:4/8;grid-row:4/8}.gallery .pg{grid-column:8/13;grid-row:5/8}
+.hot .big{font-size:clamp(34px,8vw,124px)}
+@media (max-width:760px){.hot .big{font-size:9.8vw}}

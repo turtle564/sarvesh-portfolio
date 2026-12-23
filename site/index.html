@@ -57,11 +57,11 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=9">
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
 <script src="vendor/ScrollToPlugin.min.js" defer></script>
-<script src="js/main.js?v=8" defer></script>
+<script src="js/main.js?v=9" defer></script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -87,52 +87,37 @@
         <svg width="20" height="8" viewBox="0 0 20 8" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 1h20M0 7h20"/></svg><span>Menu</span>
       </button>
       <div class="menu label" id="menu">
-        <a href="#doing">What I'm doing</a><a href="#facts">Race record</a><a href="#photos">Photos</a><a href="#learned">What racing taught me</a><a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a>
+        <a href="#facts">Racing</a><a href="#projects">Projects</a><a href="#timeline">Timeline</a><a href="#contact">Contact</a>
       </div>
     </div>
     <a class="brand" href="#top"><b>Sarvesh Sajan</b><small>Racing driver</small></a>
-    <a class="navbtn label end" href="cv/Sarvesh-Sajan-CV.pdf" target="_blank" rel="noopener" aria-label="Download CV (PDF)">
-      <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 1v10M3 7l4 4 4-4M1 15h12"/></svg><span>CV</span>
+    <a class="navbtn label end cta" href="cv/Sarvesh-Sajan-CV.pdf" target="_blank" rel="noopener" aria-label="Download CV (PDF)">
+      <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 1v10M3 7l4 4 4-4M1 15h12"/></svg><span><i>Download </i>CV</span>
     </a>
   </nav>
   </div>
 </header>
 
-<section class="statement reveal" id="statement">
-  <div>
-    <p class="label rust">On track and off it</p>
-    <h2 class="big serif split" aria-label="Race craft built for the boardroom">
-      <span class="line">Race craft</span>
-      <span class="line">built for the</span>
-      <span class="line">boardroom</span>
-    </h2>
-    <svg class="emblem" viewBox="0 0 66 66" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-      <circle cx="33" cy="33" r="32"/><circle cx="33" cy="33" r="28"/>
-      <circle cx="33" cy="33" r="15"/><circle cx="33" cy="33" r="4"/>
-      <path d="M18.3 30 C24 31.5 27 32 29 33M47.7 30 C42 31.5 39 32 37 33M33 37v11"/>
-      <path d="M20 44l2.5-2.5M46 44l-2.5-2.5" stroke-width="1"/>
-    </svg>
-  </div>
-</section>
-
-
-<section class="block reveal" id="doing">
+<section class="statement hot reveal" id="statement">
   <div class="col">
-    <p class="label rust">What I'm doing</p>
-    <h2 class="serif split sec-title">Racing, studying, and building a career in business</h2>
-    <div class="three">
-      <div class="stag" style="--d:.3s"><h3 class="serif">On track</h3><p>Competitive racing driver since 2021, now in Rotax Max DD2 with CRG Middle East. Race winner, multiple podium finisher, and a self-managed athlete.</p></div>
-      <div class="stag" style="--d:.42s"><h3 class="serif">Off track</h3><p>Studying for a Master's in Management at Hult International Business School, Dubai, after a BBA in Marketing from Manipal. Interned at Emirates Motor Company, learning how each department makes a showroom work.</p></div>
-      <div class="stag" style="--d:.54s"><h3 class="serif">Open to</h3><p>Roles in marketing, strategy and business development, motorsport management and partnerships, and racing programmes when the timing is right.</p></div>
+    <h2 class="big serif split" aria-label="I race karts. I want to work in marketing or strategy.">
+      <span class="line">I race karts.</span>
+      <span class="line">I want to work</span>
+      <span class="line">in marketing</span>
+      <span class="line">or strategy.</span>
+    </h2>
+    <div class="hot-row stag" style="--d:.5s">
+      <p>I'm studying for a Master's in Management at Hult in Dubai. I'm also open to work in motorsport.</p>
+      <a class="cta" href="cv/Sarvesh-Sajan-CV.pdf" target="_blank" rel="noopener">Download CV</a>
     </div>
   </div>
 </section>
+
 <section class="facts reveal" id="facts">
   <div class="col">
     <div>
-      <p class="label rust">The driver</p>
-      <h2 class="serif split" aria-label="Quick facts about Sarvesh">
-        <span class="line">Quick</span> <span class="line">facts</span> <span class="line">about</span> <span class="line">Sarvesh</span>
+      <h2 class="serif split" aria-label="Quick facts">
+        <span class="line">Quick</span> <span class="line">facts</span>
       </h2>
       <button class="badge stag" style="--d:.5s" id="playBtn" aria-label="Play 10 seconds of racing at Al Forsan">
         <span class="ring">
@@ -143,7 +128,6 @@
       </button>
     </div>
     <div class="mid">
-      <p class="stag" style="--d:.35s">Sarvesh races Rotax Max DD2 for CRG Middle East in the UAE RMC Championship. Alongside racing, he completed a BBA in Marketing at Manipal Academy of Higher Education, Dubai, and is now studying for a Master's in Management at Hult International Business School. He's looking for roles in marketing, strategy and motorsport management.</p>
       <table class="stag" style="--d:.5s">
         <tr style="--r:0"><th>Class</th><td>Rotax Max DD2</td></tr>
         <tr style="--r:1"><th>Team</th><td>CRG Middle East, #426</td></tr>
@@ -151,6 +135,7 @@
         <tr style="--r:3"><th>Racing since</th><td>2021, UAE circuits</td></tr>
         <tr style="--r:4"><th>Studying</th><td>Master's in Management, Hult Dubai</td></tr>
         <tr style="--r:5"><th>Degree</th><td>BBA Marketing, Manipal Dubai</td></tr>
+        <tr style="--r:6"><th>Internship</th><td>Emirates Motor Company, 2023</td></tr>
       </table>
     </div>
     <div class="frame zoom" id="frame" tabindex="0" role="button" aria-label="Open photo: Sarvesh with the runner-up trophy"><div class="inner"><img id="frameImg" src="img/portrait.jpg" alt="Sarvesh holding a trophy in the Abu Dhabi Racing garage"></div></div>
@@ -160,14 +145,11 @@
 
 <section class="block reveal" id="photos">
   <div class="col">
-    <p class="label rust">Photos</p>
     <h2 class="serif split sec-title">From the paddock</h2>
     <div class="gallery">
       <figure class="zoom pa stag" style="--d:0.15s"><button type="button" class="img" aria-label="Open photo: Leading the pack"><img src="img/g-leading-pack.jpg" alt="Leading the pack" loading="lazy" style="object-position:50% 50%"></button><figcaption><span>Leading the pack<em>Out front and building the gap</em></span><span class="label rust">2024–25</span></figcaption></figure>
       <figure class="zoom pb stag" style="--d:0.23s"><button type="button" class="img" aria-label="Open photo: Race win"><img src="img/g-race-win-dad.jpg" alt="Race win" loading="lazy" style="object-position:50% 35%"></button><figcaption><span>Race win<em>Celebrating with my dad trackside</em></span><span class="label rust">2024–25</span></figcaption></figure>
-      <figure class="zoom pc stag" style="--d:0.31s"><button type="button" class="img" aria-label="Open photo: Racing in the rain"><img src="img/g-rain-race.jpg" alt="Racing in the rain" loading="lazy" style="object-position:50% 45%"></button><figcaption><span>Racing in the rain<em>First season in the wet at Dubai Kartdrome</em></span><span class="label rust">2022</span></figcaption></figure>
-      <figure class="zoom pd stag" style="--d:0.39s"><button type="button" class="img" aria-label="Open photo: Out of the pits"><img src="img/g-pits.jpg" alt="Out of the pits" loading="lazy" style="object-position:50% 50%"></button><figcaption><span>Out of the pits<em>Dialling in the setup before qualifying</em></span><span class="label rust">2023</span></figcaption></figure>
-      <figure class="zoom pe stag" style="--d:0.47s"><button type="button" class="img" aria-label="Open photo: UAE RMC Finale"><img src="img/g-podium-2025.jpg" alt="UAE RMC Finale" loading="lazy" style="object-position:50% 30%"></button><figcaption><span>UAE RMC Finale<em>Third place at the season finale</em></span><span class="label rust">2025</span></figcaption></figure>
+      <figure class="zoom pd stag" style="--d:0.39s"><button type="button" class="img" aria-label="Open photo: Out of the pits"><img src="img/g-pits.jpg" alt="Out of the pits" loading="lazy" style="object-position:88% 50%"></button><figcaption><span>Out of the pits<em>Dialling in the setup before qualifying</em></span><span class="label rust">2023</span></figcaption></figure>
       <figure class="zoom pf stag" style="--d:0.55s"><button type="button" class="img" aria-label="Open photo: Team CRG Middle East"><img src="img/g-crg-team.jpg" alt="Team CRG Middle East" loading="lazy" style="object-position:50% 50%"></button><figcaption><span>Team CRG Middle East<em>The people behind every result</em></span><span class="label rust">2024–25</span></figcaption></figure>
       <figure class="zoom pg stag" style="--d:0.63s"><button type="button" class="img" aria-label="Open photo: Pre-grid"><img src="img/g-grid.jpg" alt="Pre-grid" loading="lazy" style="object-position:50% 50%"></button><figcaption><span>Pre-grid<em>The quiet moment before the start</em></span><span class="label rust">2022</span></figcaption></figure>
     </div>
@@ -176,20 +158,20 @@
 
 <section class="block reveal" id="learned">
   <div class="col">
-    <p class="label rust">What racing taught me</p>
-    <h2 class="serif split sec-title">Habits that carry over</h2>
-    <div class="four">
-      <div class="stag" style="--d:.3s"><h3 class="serif">Precision</h3><p>Races are won and lost in hundredths of a second. Every braking point, steering input and throttle application has to be exact. That zero-margin discipline carries into strategy, analysis and execution.</p></div>
-      <div class="stag" style="--d:.4s"><h3 class="serif">Decisions under pressure</h3><p>Tyre management, gaps and overtake windows are decided in seconds, with no room for hesitation. Making fast, accurate calls under stress is an edge in any role.</p></div>
-      <div class="stag" style="--d:.5s"><h3 class="serif">Teamwork</h3><p>No driver wins alone. Engineering, mechanics, strategy and data all count. I give clear technical feedback and build trust with the people around me.</p></div>
-      <div class="stag" style="--d:.6s"><h3 class="serif">Dedication</h3><p>Racing at a competitive level while completing a degree takes structured commitment and time management, in the kart and in the classroom.</p></div>
+    <h2 class="serif split sec-title">What racing taught me</h2>
+    <div class="story stag" style="--d:.2s">
+      <img src="img/g-rain-race.jpg" alt="Sarvesh racing in the rain at Dubai Kartdrome" loading="lazy">
+      <div><h3 class="serif">My first season in the rain</h3><p>Dubai Kartdrome, 2022.</p><p class="todo">Your story goes here: what happened, and what you did.</p></div>
+    </div>
+    <div class="story flip stag" style="--d:.3s">
+      <div><h3 class="serif">Third at the season finale</h3><p>UAE RMC, 2025.</p><p class="todo">Your story goes here: what happened, and what you did.</p></div>
+      <img src="img/g-podium-2025.jpg" alt="Sarvesh on the podium at the 2025 UAE RMC finale" loading="lazy">
     </div>
   </div>
 </section>
 
 <section class="block reveal" id="projects">
   <div class="col">
-    <p class="label rust">Projects</p>
     <h2 class="serif split sec-title">Work from my Master's</h2>
     <div class="proj">
       <div class="proj-vid stag" style="--d:.2s">
@@ -198,7 +180,7 @@
       </div>
       <div class="stag" style="--d:.35s">
         <h3 class="serif">Ghaf Bank pre-check</h3>
-        <p>A website that tells a business early whether a bank can open its account, in English or Arabic. It was a team project for the Hult AI Lab: we worked out what it should do together, with our professors' input, and I built the website and its back end. The bank is fictional.</p>
+        <p>Tells a business early whether a bank can open its account. A team project for the Hult AI Lab; I built the website and back end. The bank is fictional.</p>
         <ol class="proj-steps" id="projSteps">
           <li><button type="button" data-t="0">Quick intro</button></li>
           <li><button type="button" data-t="15.2">Pick a business</button></li>
@@ -218,14 +200,13 @@
 
 <section class="block reveal" id="timeline">
   <div class="col">
-    <p class="label rust">Timeline</p>
-    <h2 class="serif split sec-title">Two careers, side by side</h2>
+    <h2 class="serif split sec-title">Racing and business</h2>
     <div class="tl">
       <div class="tl-row tl-head"><div></div><div class="label">Business</div><div class="label">Track</div></div>
       <div class="tl-row stag" style="--d:0.2s"><div class="yr serif">2026</div><div><strong>Started Master's in Management</strong><span>Hult International Business School, Dubai</span></div><div class="empty" aria-hidden="true"></div></div>
       <div class="tl-row stag" style="--d:0.3s"><div class="yr serif">2025</div><div><strong>Graduated, BBA in Marketing</strong><span>Manipal Academy of Higher Education, Dubai, July 2025</span></div><div class="track"><strong>P3 at the UAE RMC Finale</strong><span>Season finale podium</span></div></div>
       <div class="tl-row stag" style="--d:0.4s"><div class="yr serif">2024–25</div><div class="empty" aria-hidden="true"></div><div class="track"><strong>Runner-up, DD2 Abu Dhabi Sports Council Championship</strong><span>Plus race wins in the UAE RMC and exhibition classes</span></div></div>
-      <div class="tl-row stag" style="--d:0.5s"><div class="yr serif">2023</div><div><strong>Marketing and operations intern</strong><span>Emirates Motor Company, Abu Dhabi, July 2023. Worked across departments and researched automotive trends and customer preferences.</span></div><div class="track"><strong>On the UAE RMC grid</strong><span>Rotax Max DD2</span></div></div>
+      <div class="tl-row stag" style="--d:0.5s"><div class="yr serif">2023</div><div><strong>Marketing and operations intern</strong><span>Emirates Motor Company, Abu Dhabi, July 2023.</span></div><div class="track"><strong>On the UAE RMC grid</strong><span>Rotax Max DD2</span></div></div>
       <div class="tl-row stag" style="--d:0.6s"><div class="yr serif">2022</div><div><strong>Started BBA in Marketing</strong><span>Manipal Academy of Higher Education, Dubai</span></div><div class="track"><strong>First season racing in the wet</strong><span>Dubai Kartdrome</span></div></div>
       <div class="tl-row stag" style="--d:0.7s"><div class="yr serif">2021</div><div class="empty" aria-hidden="true"></div><div class="track"><strong>Started competitive karting</strong><span>UAE circuits</span></div></div>
     </div>
@@ -243,12 +224,11 @@
   <canvas class="dust" id="dust" aria-hidden="true"></canvas>
   <div class="melt top" id="melt"></div>
   <div class="finale-card" id="finaleCard">
-    <p class="label rust">Get in touch</p>
     <a class="mail" id="mail" href="#contact" data-u="sarveshsajan1" data-d="outlook.com">sarveshsajan1 [at] outlook [dot] com</a>
     <dl>
       <div><dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sarvesh-sajan-59b1b126b/" rel="noopener noreferrer">sarvesh-sajan</a></dd></div>
-      <div><dt class="label">CV</dt><dd><a href="cv/Sarvesh-Sajan-CV.pdf" target="_blank" rel="noopener">Download</a></dd></div>
     </dl>
+    <a class="cta" href="cv/Sarvesh-Sajan-CV.pdf" target="_blank" rel="noopener">Download CV</a>
   </div>
 </section>
 </div>
