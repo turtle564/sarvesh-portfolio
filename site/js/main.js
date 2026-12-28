@@ -10,6 +10,7 @@
 
   /* ───────── text split into letters (keeps inline elements in place) ───────── */
   $$('.split').forEach(root => {
+    if (!root.hasAttribute('aria-label')) root.setAttribute('aria-label', root.textContent.trim());
     let i = 0;
     const walk = node => {
       [...node.childNodes].forEach(n => {
@@ -46,6 +47,12 @@
     gsap.to(window, { scrollTo: { y, autoKill: true }, duration: gsap.utils.clamp(0.7, 1.6, 0.25 + Math.sqrt(dist) / 70), ease: 'power3.inOut' });
   });
 
+  // even the gentlest scroll hands control straight back to the visitor
+  ['wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => gsap.killTweensOf(window), { passive: true }));
+
+  // while a popup is open the page behind it can't scroll or take focus
+  const lockPage = on => { document.documentElement.classList.toggle('locked', on); $('#page').inert = on; $('#music').inert = on; };
+
   // email, assembled here so harvesting bots don't find it in the HTML
   const mail = $('#mail');
   if (mail) { const a = mail.dataset.u + '@' + mail.dataset.d; mail.textContent = a; mail.href = 'mailto:' + a; }
@@ -77,10 +84,10 @@
   const vid = $('#vid'), v = $('#video');
   let musicWas = false;
   $('#playBtn').addEventListener('click', () => {
-    vid.classList.add('open'); musicWas = !audio.paused; if (musicWas) stopM(); v.muted = false; v.play().catch(() => {});
+    vid.classList.add('open'); lockPage(true); $('#vidClose').focus(); musicWas = !audio.paused; if (musicWas) stopM(); v.muted = false; v.play().catch(() => {});
     if (!reduced) gsap.fromTo(v, { scale: 0.94, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: ENTER, ease: EASE_IN });
   });
-  const closeVid = () => { if (!vid.classList.contains('open')) return; vid.classList.remove('open'); v.pause(); if (musicWas) playM(); };
+  const closeVid = () => { if (!vid.classList.contains('open')) return; vid.classList.remove('open'); lockPage(false); $('#playBtn').focus({ preventScroll: true }); v.pause(); if (musicWas) playM(); };
   $('#vidClose').addEventListener('click', closeVid);
   vid.addEventListener('click', e => { if (e.target === vid) closeVid(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeVid(); });
@@ -106,7 +113,7 @@
   }
   async function openLb(i) {
     lastFocus = document.activeElement; fill(i);
-    lb.classList.add('open'); $('#lbClose').focus();
+    lb.classList.add('open'); lockPage(true); $('#lbClose').focus();
     if (reduced) return;
     try { await lbImg.decode(); } catch (e) {}
     if (lbBusy) lbBusy.kill();
@@ -117,7 +124,7 @@
   }
   function closeLb() {
     if (!lb.classList.contains('open')) return;
-    const done = () => { lb.classList.remove('open'); gsap.set([lb, lbImg], { clearProps: 'all' }); if (lastFocus) lastFocus.focus(); };
+    const done = () => { lb.classList.remove('open'); lockPage(false); gsap.set([lb, lbImg], { clearProps: 'all' }); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
     if (reduced) return done();
     if (lbBusy) lbBusy.kill();
     lbBusy = gsap.timeline({ onComplete: done })
@@ -147,7 +154,7 @@
   /* ───────── 1 · landing: zoom through the H ───────── */
   const intro = $('#top'), mask = $('#mask'), wordG = $('#wordG'), introCopy = $('#introCopy'),
         vidUi = $('#vidUi'), nav = $('#nav'), bgvid = $('#bgvid');
-  const WORD = { w: 9840.0, upm: 2000, cap: 1500, stemX: 8467.0, stemY: -675.0 };
+  const WORD = { w: 10352, upm: 2000, cap: 1500, stemX: 9102, stemY: -380 };
   const ZOOM = 90;
   function layoutWord() {
     const vw = innerWidth, vh = innerHeight;
@@ -176,7 +183,7 @@
   ScrollTrigger.create({
     trigger: intro, start: 'top top', end: 'bottom bottom',
     onUpdate: self => {
-      const p = clamp01(self.progress / 0.75);
+      const p = clamp01(self.progress / 0.95);
       // a short, damped catch-up gives the scroll a little weight without lagging behind the finger
       gsap.to(landing, { p, duration: reduced ? 0 : 0.35, ease: 'power2.out', overwrite: true, onUpdate: drawLanding });
       nav.classList.toggle('light', p > 0.55 && self.progress < 1);
